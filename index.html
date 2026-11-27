@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb6d9">
+
+<title>Special For Dhea 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ed, #ffb6d9);
+    color: #d63384;
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: #ff398b;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #d6338430;
+    transition: .2s;
+}
+
+button:hover {
+    background: #e91e75;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+/* BACKGROUND HEARTS */
+
+.bg-heart {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    animation: fall 7s linear forwards;
+    z-index: 0;
+    opacity: .6;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* INTRO */
+
+#intro {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+#intro h1 {
+    color: #fff;
+    font-size: clamp(25px, 6vw, 36px);
+    margin-bottom: 15px;
+}
+
+.intro-text {
+    color: white;
+    line-height: 1.7;
+    margin: 15px;
+}
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+    margin: 20px;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* LETTER */
+
+#letter {
+    display: none;
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 22px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #a52a5a35;
+    animation: appear .5s ease;
+}
+
+#letter h2 {
+    margin-bottom: 15px;
+}
+
+#letter p {
+    color: #a64d79;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* GAME SCREEN */
+
+#gameScreen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 12px 40px;
+    position: relative;
+    z-index: 2;
+}
+
+#gameScreen h1 {
+    font-size: clamp(24px, 5vw, 32px);
+}
+
+.subtitle {
+    margin: 10px;
+    color: #a64d79;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+    font-weight: bold;
+    font-size: 18px;
+    flex-wrap: wrap;
+}
+
+#game {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: clamp(330px, 55vh, 450px);
+    min-height: 330px;
+    margin: 0 auto;
+    background: linear-gradient(#fff5fa, #ffd6e7);
+    border: 4px solid white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #d6338440;
+    touch-action: pan-y;
+}
+
+#player {
+    position: absolute;
+    bottom: 10px;
+    left: 45%;
+    font-size: 43px;
+    z-index: 2;
+    user-select: none;
+}
+
+.heart {
+    position: absolute;
+    top: -40px;
+    font-size: 30px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px auto;
+}
+
+.controls button {
+    width: 85px;
+    height: 55px;
+    font-size: 24px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#instructions {
+    color: #a64d79;
+    margin: 15px;
+    font-size: 14px;
+}
+
+/* GAME OVERLAY */
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    background: #fff0f6ee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+    z-index: 5;
+}
+
+#overlay h2 {
+    color: #ff1493;
+    margin: 10px;
+    font-size: 25px;
+}
+
+#overlay p {
+    line-height: 1.8;
+    color: #a64d79;
+    margin: 10px 0;
+}
+
+.big {
+    font-size: 60px;
+    margin: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 20px;
+    color: #a64d79;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    #gameScreen {
+        padding-top: 20px;
+    }
+
+    .game-info {
+        font-size: 16px;
+        gap: 20px;
+    }
+
+    #game {
+        height: 390px;
+    }
+
+    #letter {
+        padding: 23px 17px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN PEMBUKA -->
+
+<section id="intro">
+
+    <h1>Dhea, I Have Something for You 💗</h1>
+
+    <div class="envelope" onclick="openLetter()">
+        💌
+    </div>
+
+    <p class="intro-text">
+        Ada sesuatu yang ingin aku kasih
+        untuk seseorang yang spesial.
+        <br>
+        Klik amplopnya ya! 🥺
+    </p>
+
+    <button onclick="openLetter()">
+        OPEN MY LETTER 💌
+    </button>
+
+    <div id="letter">
+
+        <h2>Dear Dhea 🌷</h2>
+
+        <p>
+            Hai Dhea!
+            <br><br>
+
+            Aku punya sesuatu yang ingin aku kasih.
+            <br><br>
+
+            Mungkin ini cuma sebuah game sederhana,
+            tapi aku membuatnya khusus untuk kamu.
+            <br><br>
+
+            Semoga bisa bikin hari kamu
+            menjadi lebih menyenangkan.
+            <br><br>
+
+            Jangan lupa senyum hari ini ya!
+            <br><br>
+
+            With love,
+            <br>
+            Someone Who Cares About You ❤️
+        </p>
+
+        <button onclick="enterGame()">
+            LET'S PLAY 💕
+        </button>
+
+    </div>
+
+</section>
+
+<!-- HALAMAN GAME -->
+
+<section id="gameScreen">
+
+    <h1>💗 CATCH MY LOVE 💗</h1>
+
+    <p class="subtitle">
+        Specially made for Dhea ❤️
+    </p>
+
+    <div class="game-info">
+
+        <div>
+            ❤️ Skor: <span id="score">0</span>
+        </div>
+
+        <div>
+            🎯 Target: 20
+        </div>
+
+    </div>
+
+    <div id="game">
+
+        <div id="overlay">
+
+            <h2>Hai, Dhea! 🥰</h2>
+
+            <div class="big">🌷💗🌷</div>
+
+            <p>
+                Ada 20 hati yang harus kamu kumpulkan!
+                <br><br>
+
+                Tangkap semua hati menggunakan keranjang.
+                <br><br>
+
+                Siap bermain?
+            </p>
+
+            <button onclick="startGame()">
+                START GAME ❤️
+            </button>
+
+        </div>
+
+        <div id="player">🧺</div>
+
+    </div>
+
+    <p id="instructions">
+        Gunakan tombol kiri dan kanan untuk bergerak.
+    </p>
+
+    <div class="controls">
+
+        <button
+            id="leftBtn"
+            aria-label="Bergerak ke kiri"
+        >⬅️</button>
+
+        <button
+            id="rightBtn"
+            aria-label="Bergerak ke kanan"
+        >➡️</button>
+
+    </div>
+
+    <footer>
+        Made with love, just for Dhea 💗
+    </footer>
+
+</section>
+
+<script>
+
+/* NAVIGASI */
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+
+    letter.style.display = "block";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function enterGame() {
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("gameScreen").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* BACKGROUND ANIMATION */
+
+function createBackgroundHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "bg-heart";
+
+    heart.textContent = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (Math.random() * 15 + 12) + "px";
+
+    heart.style.animationDuration =
+        (Math.random() * 4 + 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+
+}
+
+setInterval(createBackgroundHeart, 900);
+
+/* GAME ELEMENTS */
+
+const game = document.getElementById("game");
+
+const player = document.getElementById("player");
+
+const scoreText = document.getElementById("score");
+
+const overlay = document.getElementById("overlay");
+
+const leftBtn = document.getElementById("leftBtn");
+
+const rightBtn = document.getElementById("rightBtn");
+
+let score = 0;
+
+let playerX = 45;
+
+let hearts = [];
+
+let playing = false;
+
+let moveDirection = 0;
+
+let spawnTimer = null;
+
+let animation = null;
+
+let lastTime = 0;
+
+/* CONTROL */
+
+function move(direction) {
+    if (playing) moveDirection = direction;
+}
+
+function stopMove() {
+    moveDirection = 0;
+}
+
+function setupControl(button, direction) {
+
+    button.addEventListener("pointerdown", e => {
+
+        e.preventDefault();
+
+        move(direction);
+
+    });
+
+    button.addEventListener("pointerup", stopMove);
+
+    button.addEventListener("pointerleave", stopMove);
+
+    button.addEventListener("pointercancel", stopMove);
+
+}
+
+setupControl(leftBtn, -1);
+
+setupControl(rightBtn, 1);
+
+document.addEventListener("keydown", e => {
+
+    if (e.key === "ArrowLeft") {
+        moveDirection = -1;
+    }
+
+    if (e.key === "ArrowRight") {
+        moveDirection = 1;
+    }
+
+});
+
+document.addEventListener("keyup", e => {
+
+    if (
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowRight"
+    ) {
+        stopMove();
+    }
+
+});
+
+/* START GAME */
+
+function startGame() {
+
+    playing = false;
+
+    cancelAnimationFrame(animation);
+
+    clearInterval(spawnTimer);
+
+    hearts.forEach(h => h.el.remove());
+
+    hearts = [];
+
+    score = 0;
+
+    playerX = 45;
+
+    moveDirection = 0;
+
+    lastTime = 0;
+
+    scoreText.textContent = score;
+
+    player.style.left = playerX + "%";
+
+    overlay.classList.add("hidden");
+
+    playing = true;
+
+    spawnTimer = setInterval(createHeart, 700);
+
+    animation = requestAnimationFrame(gameLoop);
+
+}
+
+/* SPAWN HEART */
+
+function createHeart() {
+
+    if (!playing) return;
+
+    const el = document.createElement("div");
+
+    el.className = "heart";
+
+    const emojis = [
+        "❤️",
+        "💗",
+        "💕",
+        "💖",
+        "💘"
+    ];
+
+    el.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    const x = Math.random() * 90;
+
+    el.style.left = x + "%";
+
+    game.appendChild(el);
+
+    hearts.push({
+
+        el: el,
+
+        x: x,
+
+        y: -40,
+
+        speed: 2 + Math.random() * 2
+
+    });
+
+}
+
+/* GAME LOOP */
+
+function gameLoop(timestamp) {
+
+    if (!playing) return;
+
+    if (!lastTime) lastTime = timestamp;
+
+    const delta = Math.min((timestamp - lastTime) / 16.67, 2);
+
+    lastTime = timestamp;
+
+    const gameWidth = game.clientWidth;
+
+    const gameHeight = game.clientHeight;
+
+    const playerWidth = player.offsetWidth;
+
+    playerX += moveDirection * 1.2 * delta;
+
+    const maxPosition =
+        100 - (playerWidth / gameWidth * 100);
+
+    playerX = Math.max(
+        0,
+        Math.min(maxPosition, playerX)
+    );
+
+    player.style.left = playerX + "%";
+
+    const playerLeft = player.offsetLeft;
+
+    const playerRight =
+        playerLeft + player.offsetWidth;
+
+    const playerTop =
+        gameHeight - player.offsetHeight - 10;
+
+    for (let i = hearts.length - 1; i >= 0; i--) {
+
+        const heart = hearts[i];
+
+        heart.y += heart.speed * delta;
+
+        heart.el.style.top = heart.y + "px";
+
+        const heartLeft =
+            heart.x / 100 * gameWidth;
+
+        const heartRight = heartLeft + 30;
+
+        const caught =
+            heart.y + 25 >= playerTop &&
+            heart.y <= playerTop + player.offsetHeight &&
+            heartRight >= playerLeft &&
+            heartLeft <= playerRight;
+
+        if (caught) {
+
+            heart.el.remove();
+
+            hearts.splice(i, 1);
+
+            score++;
+
+            scoreText.textContent = score;
+
+            if (score >= 20) {
+
+                winGame();
+
+                return;
+
+            }
+
+        } else if (heart.y > gameHeight) {
+
+            heart.el.remove();
+
+            hearts.splice(i, 1);
+
+        }
+
+    }
+
+    animation = requestAnimationFrame(gameLoop);
+
+}
+
+/* WIN GAME */
+
+function winGame() {
+
+    playing = false;
+
+    moveDirection = 0;
+
+    clearInterval(spawnTimer);
+
+    cancelAnimationFrame(animation);
+
+    hearts.forEach(h => h.el.remove());
+
+    hearts = [];
+
+    overlay.classList.remove("hidden");
+
+    overlay.innerHTML = `
+
+        <h2>CONGRATULATIONS, DHEA! 🥳</h2>
+
+        <div class="big">💗🌷💗</div>
+
+        <p>
+
+            YEAYYY! Kamu berhasil mengumpulkan
+            semua 20 hati!
+            <br><br>
+
+            Tapi ada satu hal yang perlu kamu tahu...
+            <br><br>
+
+            Dari sekian banyak hati di dunia,
+            <br>
+
+            ada satu hati yang ingin
+            selalu membuatmu bahagia.
+            <br><br>
+
+            Terima kasih sudah menjadi Dhea
+            yang luar biasa.
+            <br><br>
+
+            YOU ARE SPECIAL! ❤️
+
+        </p>
+
+        <button onclick="startGame()">
+            PLAY AGAIN 💕
+
+        </button>
+
+    `;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
